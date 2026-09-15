@@ -154,9 +154,9 @@ int main(int argc, char **argv)
 	int c;
 	int status;
 	int mode = NONE;
-	char *pkg_path_arg;
+	char *pkg_path_arg = NULL;
 	char package_path[PATH_MAX];
-	char *output_dir;
+	char *output_dir = NULL;
 	XPKG_Handle *package = NULL;
 
 	while ((c = getopt_long(argc, argv, "p:f:o:vhx", options, NULL)) != -1) {

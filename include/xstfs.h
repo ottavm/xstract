@@ -275,7 +275,7 @@ struct xstfs_vd {
 	uint8_t reserved;
 	uint8_t blk_sp;
 	int16_t ft_blkc; /* little-endian */
-	xint24be_t ft_blkn;
+	xint24le_t ft_blkn; /* little-endian */
 	uint8_t thash[0x14];
 	int32_t alloc_blkc;
 	int32_t unalloc_blkc;
@@ -806,8 +806,8 @@ int stfs_vd2le(struct xstfs_vd *be, struct stfs_vd *dest)
 
 	dest->alloc_blkc = be32toh(be->alloc_blkc);
 	dest->unalloc_blkc = be32toh(be->unalloc_blkc);
-	dest->ft_blkn = xint24be_to_int32le(be->ft_blkn);
-	dest->ft_blkc = be16toh(be->ft_blkc);
+	dest->ft_blkn = xint24le_to_int32le(be->ft_blkn);
+	dest->ft_blkc = be->ft_blkc;
 
 	return 0;
 }

@@ -1,6 +1,8 @@
 CompileFlags:
   Add:
-    - "-Iinclude/"
+    - "-xc"
+    - "-I./include/"
+    - "-I."
     - "-std=gnu11"
 
 ---

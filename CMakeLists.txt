@@ -9,9 +9,18 @@ project(
 )
 
 set(PROJECT_AUTHOR "Murilo Reis <github.com/ottavm>")
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 configure_file(config.h.in config.h @ONLY)
 
 add_executable(xstract)
+
+add_custom_target(copy_compile_commands ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_BINARY_DIR}/compile_commands.json"
+    "${CMAKE_SOURCE_DIR}/compile_commands.json"
+    COMMENT "Copying compile_commands.json to project root..."
+)
 
 target_sources(xstract
     PRIVATE
@@ -34,6 +43,7 @@ set_target_properties(xstract
 
 target_compile_options(xstract
     PRIVATE
+        "-O3"
         "-Wall"
         "-Wextra"
 )
